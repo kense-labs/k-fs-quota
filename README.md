@@ -1,6 +1,6 @@
 # k-fs-quota
 
-K0119 · 存储额度查询 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0119 · 存储额度查询 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 存储额度核算器，追踪硬限额、软限额、已用与预留字节，计算剩余可用额度并报告超软限与超硬限状态。
 
@@ -11,7 +11,7 @@ K0119 · 存储额度查询 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import fs_quota;`：
 
 ```sh
-k add kense-labs/k-fs-quota --version "^0.1.0"
+k add kense-labs/k-fs-quota --version "^0.1.1"
 k lock
 k audit
 ```
