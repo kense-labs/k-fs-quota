@@ -16,5 +16,13 @@ fn main() {
 
     // 03: exact hard limit leaves 0 remaining
     assert(fs_quota::reserve_bytes(q, 25) == 0 && fs_quota::remaining_bytes(q, avail, over) == 0 && avail == 0);
+
+    // 04: invalid quota config & already-exceeded hard limit diagnostics
+    var bad_q = fs_quota::Quota { soft_limit: 100, hard_limit: 50, used: 0, reserved: 0 };
+    let rc_cfg = fs_quota::remaining_bytes(bad_q, avail, over);
+    assert(rc_cfg == 1 && fs_quota::quota_diagnostic(rc_cfg) == "invalid quota limits or counters");
+    var over_q = fs_quota::Quota { soft_limit: 60, hard_limit: 100, used: 80, reserved: 30 };
+    assert(fs_quota::remaining_bytes(over_q, avail, over) == 2 && over);
+    assert(fs_quota::quota_diagnostic(0) == "ok");
     print("E2E OK");
 }
