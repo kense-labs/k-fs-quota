@@ -1,6 +1,6 @@
 namespace fs_quota;
 import std;
-import .internal.core;
+import .internal.fs_quota_core;
 
 struct Quota {
     soft_limit: i64 = 60,
@@ -18,7 +18,7 @@ fn quota_diagnostic(rc: i64) -> const u8[:] {
 fn remaining_bytes(q: Quota&, avail: i64&, over_soft: bool&) -> i64 {
     avail = 0;
     over_soft = false;
-    if !core::valid_quota_cfg(q.soft_limit, q.hard_limit, q.used, q.reserved) {
+    if !fs_quota_core::valid_quota_cfg(q.soft_limit, q.hard_limit, q.used, q.reserved) {
         return 1;
     }
     if q.used + q.reserved > q.hard_limit {

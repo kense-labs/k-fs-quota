@@ -1,4 +1,4 @@
-namespace core;
+namespace fs_quota_core;
 import std;
 
 fn valid_quota_cfg(soft: i64, hard: i64, used: i64, reserved: i64) -> bool {

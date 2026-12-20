@@ -1,6 +1,6 @@
 package {
     name = "fs_quota"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0119 K 存储额度查询 (基础库 / 文件与路径)"
