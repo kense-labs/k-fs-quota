@@ -9,13 +9,13 @@ struct Quota {
     reserved:   i64 = 0,
 }
 
-fn quota_diagnostic(rc: i64) -> const u8[:] {
+inline fn quota_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid quota limits or counters"; }
     return "hard storage quota exceeded";
 }
 
-fn remaining_bytes(q: Quota&, avail: i64&, over_soft: bool&) -> i64 {
+inline fn remaining_bytes(q: Quota&, avail: i64&, over_soft: bool&) -> i64 {
     avail = 0;
     over_soft = false;
     if !fs_quota_core::valid_quota_cfg(q.soft_limit, q.hard_limit, q.used, q.reserved) {
@@ -31,7 +31,7 @@ fn remaining_bytes(q: Quota&, avail: i64&, over_soft: bool&) -> i64 {
     return 0;
 }
 
-fn reserve_bytes(q: Quota&, amount: i64) -> i64 {
+inline fn reserve_bytes(q: Quota&, amount: i64) -> i64 {
     if amount < 0 { return 1; }
     var avail: i64 = 0;
     var over = false;
