@@ -2,6 +2,11 @@
 
 All notable changes to `k-fs-quota` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `commit_reserved`, `release_reserved`, `free_bytes`, and `utilization_pct`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

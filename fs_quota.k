@@ -21,11 +21,11 @@ inline fn remaining_bytes(q: Quota&, avail: i64&, over_soft: bool&) -> i64 {
     if !fs_quota_core::valid_quota_cfg(q.soft_limit, q.hard_limit, q.used, q.reserved) {
         return 1;
     }
-    if q.used + q.reserved > q.hard_limit {
+    let committed = q.used + q.reserved;
+    if committed > q.hard_limit {
         over_soft = true;
         return 2;
     }
-    let committed = q.used + q.reserved;
     avail = q.hard_limit - committed;
     over_soft = committed > q.soft_limit;
     return 0;
@@ -40,4 +40,28 @@ inline fn reserve_bytes(q: Quota&, amount: i64) -> i64 {
     if amount > avail { return 2; }
     q.reserved += amount;
     return 0;
+}
+
+inline fn commit_reserved(q: Quota&, amount: i64) -> i64 {
+    if amount < 0 || amount > q.reserved { return 1; }
+    q.reserved -= amount;
+    q.used += amount;
+    return 0;
+}
+
+inline fn release_reserved(q: Quota&, amount: i64) -> i64 {
+    if amount < 0 || amount > q.reserved { return 1; }
+    q.reserved -= amount;
+    return 0;
+}
+
+inline fn free_bytes(q: Quota&, amount: i64) -> i64 {
+    if amount < 0 || amount > q.used { return 1; }
+    q.used -= amount;
+    return 0;
+}
+
+inline fn utilization_pct(q: Quota&) -> i64 {
+    if q.hard_limit <= 0 { return 0; }
+    return ((q.used + q.reserved) * 100) / q.hard_limit;
 }

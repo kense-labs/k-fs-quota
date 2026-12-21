@@ -27,4 +27,10 @@ fn main() {
             k += 1;
         }
     }
+    var q2 = fs_quota::Quota { soft_limit: 60, hard_limit: 100, used: 20, reserved: 30 };
+    let rc_c = fs_quota::commit_reserved(q2, 10);
+    let rc_r = fs_quota::release_reserved(q2, 10);
+    let rc_f = fs_quota::free_bytes(q2, 5);
+    let pct = fs_quota::utilization_pct(q2);
+    law(k, true, rc_c == 0 && rc_r == 0 && rc_f == 0, q2.used == 25 && q2.reserved == 10 && pct == 35);
 }
