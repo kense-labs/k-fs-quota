@@ -2,7 +2,14 @@
   "scope": "存储额度核算器，追踪硬限额、软限额、已用与预留字节，计算剩余可用额度并报告超软限与超硬限状态。",
   "domain": "硬限 100、软限 60 下枚举已用与预留字节组合，校验预留计入硬限边界与无下溢剩余字节计算。",
   "mutant": [
-    "if q.used + q.reserved > q.hard_limit",
+    "if committed > q.hard_limit",
     "if q.used > q.hard_limit"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 37,
+    "prefix": 36,
+    "previousFull": 36,
+    "previousSource": "d424a3b28f139a8cc2d479c753b30916d759873c",
+    "preservedRowsSha256": "0e4d36720b05d2ea218aeb62c872feedc66ad8bc9562a33a112e350b10ab2140"
+  }
 }
