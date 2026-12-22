@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `d424a3b28f139a8cc2d479c753b30916d759873c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e31878f5550aba1c558f90e5eb186d14cdcee43a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为存储额度核算器，追踪硬限额、软限额、已用与预留字节，计算剩余可用额度并报告超软限与超硬限状态。
-- [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 15 个，为假的有 21 个。
+- [独立判据及枚举](model.k) 生成 37 个观察值，期望为真的有 16 个，为假的有 21 个。
 - 输入边界为硬限 100、软限 60 下枚举已用与预留字节组合，校验预留计入硬限边界与无下溢剩余字节计算。
-- 契约文件 SHA-256 为 `2500d98423d648039fff38bef4f410d83547c884f9cfdbd5654eba48bb7d91fd`。
+- 契约文件 SHA-256 为 `b6aac9693888acbf07bfbb448cc76b7c6c5f824cd139b3934266312a4f242889`。
 
 ## 结果
 
 ```text
-states: 71 generated, 36 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=35 Evaluate=35
-VERDICT: PASS
 states: 73 generated, 37 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=36 Evaluate=36
+VERDICT: PASS
+states: 75 generated, 38 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=37 Evaluate=37
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if q.used + q.reserved > q.hard_limit` 改为 `if q.used > q.hard_limit` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if committed > q.hard_limit` 改为 `if q.used > q.hard_limit` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
